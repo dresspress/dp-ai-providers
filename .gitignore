@@ -1,0 +1,9 @@
+node_modules/
+.phpunit.result.cache
+.DS_Store
+pnpm-debug.log
+vendor/
+scratch/
+dist/
+wp-studio-env.json
+docs/internal/

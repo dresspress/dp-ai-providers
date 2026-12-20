@@ -1,0 +1,15 @@
+{
+  "name": "@dresspress/more-connectors",
+  "version": "1.0.0",
+  "private": true,
+  "wpScriptModuleExports": "./src/index.tsx",
+  "dependencies": {
+    "@wordpress/api-fetch": "latest",
+    "@wordpress/components": "latest",
+    "@wordpress/connectors": "latest",
+    "@wordpress/element": "latest",
+    "@wordpress/i18n": "latest",
+    "@wordpress/icons": "latest",
+    "@wordpress/ui": "latest"
+  }
+}

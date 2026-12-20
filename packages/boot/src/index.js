@@ -1,0 +1,25 @@
+import '@wordpress/a11y';
+import '@wordpress/admin-ui';
+import '@wordpress/api-fetch';
+import '@wordpress/commands';
+import '@wordpress/components';
+import '@wordpress/compose';
+import '@wordpress/core-data';
+import '@wordpress/data';
+import '@wordpress/date';
+import '@wordpress/editor';
+import '@wordpress/element';
+import '@wordpress/html-entities';
+import '@wordpress/i18n';
+import '@wordpress/keyboard-shortcuts';
+import '@wordpress/keycodes';
+import '@wordpress/notices';
+import '@wordpress/preferences';
+import '@wordpress/primitives';
+import '@wordpress/private-apis';
+import '@wordpress/route';
+import '@wordpress/theme';
+import '@wordpress/url';
+import '@wordpress/warning';
+
+export * from '@wordpress/boot';

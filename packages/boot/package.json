@@ -1,0 +1,31 @@
+{
+  "name": "@wordpress/boot",
+  "version": "0.1.0",
+  "private": true,
+  "wpScriptModuleExports": "./src/index.js",
+  "dependencies": {
+    "@wordpress/a11y": "latest",
+    "@wordpress/admin-ui": "latest",
+    "@wordpress/api-fetch": "latest",
+    "@wordpress/commands": "latest",
+    "@wordpress/components": "latest",
+    "@wordpress/compose": "latest",
+    "@wordpress/core-data": "latest",
+    "@wordpress/data": "latest",
+    "@wordpress/date": "latest",
+    "@wordpress/editor": "latest",
+    "@wordpress/element": "latest",
+    "@wordpress/html-entities": "latest",
+    "@wordpress/i18n": "latest",
+    "@wordpress/keyboard-shortcuts": "latest",
+    "@wordpress/keycodes": "latest",
+    "@wordpress/notices": "latest",
+    "@wordpress/preferences": "latest",
+    "@wordpress/primitives": "latest",
+    "@wordpress/private-apis": "latest",
+    "@wordpress/route": "latest",
+    "@wordpress/theme": "latest",
+    "@wordpress/url": "latest",
+    "@wordpress/warning": "latest"
+  }
+}

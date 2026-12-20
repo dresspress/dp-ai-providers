@@ -1,0 +1,50 @@
+{
+  "name": "@dresspress/ai-providers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Provider Hub for WordPress.",
+  "author": "DressPress",
+  "license": "GPL-2.0-or-later",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "sync-logos": "node scripts/sync-logos.js",
+    "build": "pnpm sync-logos && wp-build && node scripts/harden-build.js",
+    "start": "pnpm sync-logos && wp-build --watch",
+    "test:ai": "node tests/test-providers.js",
+    "plugin-zip": "bash scripts/plugin-zip.sh",
+    "release": "pnpm run build && pnpm run plugin-zip"
+  },
+  "wpPlugin": {
+    "name": "dp_ai_providers",
+    "scriptGlobal": "dp",
+    "packageNamespace": "dresspress",
+    "handlePrefix": "dp",
+    "scripts": [
+      "more-connectors"
+    ]
+  },
+  "devDependencies": {
+    "@lobehub/icons-static-svg": "^1.91.0",
+    "@wordpress/admin-ui": "latest",
+    "@wordpress/api-fetch": "latest",
+    "@wordpress/boot": "latest",
+    "@wordpress/build": "latest",
+    "@wordpress/components": "latest",
+    "@wordpress/core-data": "latest",
+    "@wordpress/data": "latest",
+    "@wordpress/element": "latest",
+    "@wordpress/i18n": "latest",
+    "@wordpress/icons": "^13.2.0",
+    "@wordpress/route": "latest",
+    "@wordpress/theme": "latest",
+    "@wordpress/ui": "latest"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "esbuild"
+    ]
+  }
+}
