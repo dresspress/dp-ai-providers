@@ -5,5 +5,11 @@ pnpm-debug.log
 vendor/
 scratch/
 dist/
+/build
+/build-style
+/build-module
+/packages/*/build
+/packages/*/build-module
+/packages/*/build-style
 wp-studio-env.json
 docs/internal/
