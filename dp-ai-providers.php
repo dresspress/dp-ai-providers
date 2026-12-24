@@ -3,7 +3,7 @@
  * Plugin Name: AI Providers: OpenRouter, DeepSeek & Custom Endpoints
  * Plugin URI: https://dresspress.app/plugins/ai-providers
  * Description: Expands AI provider support for WordPress with preset and custom OpenAI-compatible providers.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: DressPress
  * Author URI: https://dresspress.app
  * License: GPL-2.0-or-later

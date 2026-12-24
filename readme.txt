@@ -4,7 +4,7 @@ Tags: ai, connectors, openrouter, deepseek, ollama
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://spdx.org/licenses/GPL-2.0-or-later.html
 
@@ -76,6 +76,16 @@ API keys are stored in standard WordPress connector options (`connectors_ai_*_ap
 No. Those three providers remain managed by WordPress Core and their official WordPress.org plugins. AI Providers focuses on expanding the ecosystem with additional cloud, local, and custom OpenAI-compatible providers.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed infinite recursion in store subscription when adding custom providers.
+* Fixed missing `sprintf` import causing an error when deleting custom providers.
+* Added live Test Connection verification with optional unsaved test API key in the Add/Edit Custom Provider drawer.
+* Enforced required, valid, and unique slug validation, auto-slug generation, inline delete confirmation, and the 10 custom provider limit.
+* Fixed `credentialsUrl` mapping on custom provider metadata to use `api_key_url` instead of `base_url`.
+* Added `uninstall.php` to clean up options and transients on uninstall.
+* Root-anchored `.distignore` so `build/scripts/registry.php` is included in release zips.
+* Reset cached model lists when credentials change and improved preset toggle accessibility.
 
 = 1.0.0 =
 * Initial release on WordPress 7.0–7.2.
