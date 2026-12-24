@@ -273,7 +273,7 @@ export const AiProvidersDialog = ( {
 					<Drawer.Title>
 						{ __( 'AI Providers', 'dp-ai-providers' ) }
 					</Drawer.Title>
-					<Drawer.CloseIcon />
+					<Drawer.CloseIconButton />
 				</Drawer.Header>
 				<Drawer.Content>
 					<Tabs.Root defaultValue="preset">

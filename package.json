@@ -26,7 +26,7 @@
     ]
   },
   "devDependencies": {
-    "@lobehub/icons-static-svg": "^1.91.0",
+    "@lobehub/icons-static-svg": "^1.107.0",
     "@wordpress/admin-ui": "latest",
     "@wordpress/api-fetch": "latest",
     "@wordpress/boot": "latest",
@@ -36,7 +36,7 @@
     "@wordpress/data": "latest",
     "@wordpress/element": "latest",
     "@wordpress/i18n": "latest",
-    "@wordpress/icons": "^13.2.0",
+    "@wordpress/icons": "latest",
     "@wordpress/route": "latest",
     "@wordpress/theme": "latest",
     "@wordpress/ui": "latest"
