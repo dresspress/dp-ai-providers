@@ -416,7 +416,7 @@ class DynamicOpenAiModelMetadataDirectory extends AbstractOpenAiCompatibleModelM
             || str_contains($haystack, 'dall-e')
             || str_contains($haystack, 'dalle')
             || str_contains($haystack, 'midjourney')
-            || str_contains($haystack, 'playground')
+            || str_contains($haystack, 'playground-v')
             || str_contains($haystack, 'cogview')
             || str_contains($haystack, 'imagen')
             || str_contains($haystack, 'kolors')

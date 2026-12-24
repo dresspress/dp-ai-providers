@@ -31,8 +31,12 @@ const init = async () => {
 
 		let lastActivePresets: Record<string, boolean> = {};
 		let lastCustomSlugs: string[] = [];
+		let isSyncing = false;
 
 		const syncPresetAndCustomProviders = () => {
+			if ( isSyncing ) {
+				return;
+			}
 			const wpData = ( window as any ).wp?.data;
 			if ( ! wpData ) {
 				return;
@@ -43,64 +47,70 @@ const init = async () => {
 				return;
 			}
 
-			// 1. Dynamically register/unregister Preset Providers.
-			PRESET_PROVIDERS.forEach( ( preset ) => {
-				const optionName = `dp_ai_provider_${ preset.slug }_is_active`;
-				const isActive = !! siteSettings[ optionName ];
-				const wasActive = !! lastActivePresets[ preset.slug ];
+			isSyncing = true;
+			try {
+				// 1. Dynamically register/unregister Preset Providers.
+				PRESET_PROVIDERS.forEach( ( preset ) => {
+					const optionName = `dp_ai_provider_${ preset.slug }_is_active`;
+					const isActive = !! siteSettings[ optionName ];
+					const wasActive = !! lastActivePresets[ preset.slug ];
 
-				if ( isActive !== wasActive ) {
-					lastActivePresets[ preset.slug ] = isActive;
+					if ( isActive !== wasActive ) {
+						lastActivePresets[ preset.slug ] = isActive;
 
-					if ( isActive ) {
-						registerConnector( preset.slug, {
+						if ( isActive ) {
+							registerConnector( preset.slug, {
+								render: ( props: any ) => (
+									<PresetConnectorCard { ...props } slug={ preset.slug } />
+								)
+							} );
+						} else {
+							unregisterConnector( preset.slug );
+						}
+					}
+				} );
+
+				// 2. Dynamically register/unregister Custom Providers.
+				let customProviders: any[] = [];
+				const rawCustoms = siteSettings.dp_ai_custom_providers;
+				if ( typeof rawCustoms === 'string' ) {
+					try { customProviders = JSON.parse( rawCustoms ); } catch {}
+				} else if ( Array.isArray( rawCustoms ) ) {
+					customProviders = rawCustoms;
+				}
+
+				const prevCustomSlugs = lastCustomSlugs;
+				const customSlugs = customProviders.map( ( p: any ) => p.slug ).filter( Boolean );
+				// Update tracked slugs before dispatching register/unregister to avoid re-entrant recursion.
+				lastCustomSlugs = customSlugs;
+
+				// Register newly added custom providers.
+				customProviders.forEach( ( provider ) => {
+					if ( provider.slug && ! prevCustomSlugs.includes( provider.slug ) ) {
+						registerConnector( `dp-custom-${ provider.slug }`, {
+							name: provider.name,
+							description: provider.description || __( 'Custom OpenAI-compatible provider.', 'dp-ai-providers' ),
+							logo: <DefaultConnectorLogo />,
+							authentication: {
+								method: 'api_key',
+								settingName: `connectors_ai_dp_custom_${ provider.slug.replace( /-/g, '_' ) }_api_key`
+							},
 							render: ( props: any ) => (
-								<PresetConnectorCard { ...props } slug={ preset.slug } />
+								<CustomConnectorCard { ...props } slug={ provider.slug } />
 							)
 						} );
-					} else {
-						unregisterConnector( preset.slug );
 					}
-				}
-			} );
+				} );
 
-			// 2. Dynamically register/unregister Custom Providers.
-			let customProviders: any[] = [];
-			const rawCustoms = siteSettings.dp_ai_custom_providers;
-			if ( typeof rawCustoms === 'string' ) {
-				try { customProviders = JSON.parse( rawCustoms ); } catch {}
-			} else if ( Array.isArray( rawCustoms ) ) {
-				customProviders = rawCustoms;
+				// Unregister deleted custom providers.
+				prevCustomSlugs.forEach( ( oldSlug ) => {
+					if ( ! customSlugs.includes( oldSlug ) ) {
+						unregisterConnector( `dp-custom-${ oldSlug }` );
+					}
+				} );
+			} finally {
+				isSyncing = false;
 			}
-
-			const customSlugs = customProviders.map( ( p: any ) => p.slug );
-
-			// Register newly added custom providers.
-			customProviders.forEach( ( provider ) => {
-				if ( ! lastCustomSlugs.includes( provider.slug ) ) {
-					registerConnector( `dp-custom-${ provider.slug }`, {
-						name: provider.name,
-						description: provider.description || __( 'Custom OpenAI-compatible provider.', 'dp-ai-providers' ),
-						logo: <DefaultConnectorLogo />,
-						authentication: {
-							method: 'api_key',
-							settingName: `connectors_ai_dp_custom_${ provider.slug.replace( /-/g, '_' ) }_api_key`
-						},
-						render: ( props: any ) => (
-							<CustomConnectorCard { ...props } slug={ provider.slug } />
-						)
-					} );
-				}
-			} );
-
-			// Unregister deleted custom providers.
-			lastCustomSlugs.forEach( ( oldSlug ) => {
-				if ( ! customSlugs.includes( oldSlug ) ) {
-					unregisterConnector( `dp-custom-${ oldSlug }` );
-				}
-			} );
-
-			lastCustomSlugs = customSlugs;
 		};
 
 		// 1. Initialize Preset Providers based on initial active state.

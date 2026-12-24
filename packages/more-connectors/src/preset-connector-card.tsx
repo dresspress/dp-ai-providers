@@ -244,6 +244,7 @@ export const PresetConnectorCard = ( {
 										onChange={ setDraftModels }
 										isExpanded={ isEditingModels }
 										onExpandedChange={ setIsEditingModels }
+										credentialKey={ currentApiKey }
 									/>
 
 									{ isEditingModels && (

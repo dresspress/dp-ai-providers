@@ -1,54 +1,51 @@
-# Files and folders excluded from the release zip
-# Syntax matches .gitignore
+# Files and folders excluded from the release zip.
+# Root-anchored paths prevent rsync from stripping nested directories inside /build.
 
 # Version control / IDE / OS
-.git
-.github
-.gitignore
-.gitattributes
-.idea
-.vscode
-.claude
+/.git
+/.github
+/.gitignore
+/.gitattributes
+/.idea
+/.vscode
+/.claude
 .DS_Store
 
 # Secrets and local environments
-.env
-.env.*
-wp-studio-env.json
+/.env
+/.env.*
+/wp-studio-env.json
 
 # Tooling and package manager files
-node_modules
-package.json
-package-lock.json
-pnpm-lock.yaml
-pnpm-workspace.yaml
-tsconfig.json
-composer.json
-composer.lock
+/node_modules
+/vendor
+/.pnpm-store
+/package.json
+/package-lock.json
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+/tsconfig.json
+/composer.json
+/composer.lock
+/phpunit.xml
+/.phpunit.result.cache
 
 # Source code and development scripts (compiled runtime assets live in /build)
-packages
-src
-bin
-scripts
-docs
-tests
-scratch
-routes
-temp.md
-README.md
+/packages
+/src
+/bin
+/scripts
+/docs
+/tests
+/scratch
+/routes
+/temp.md
+/README.md
 *.log
 *.map
-.phpunit.result.cache
-.pnpm-store
-vendor
-
-# Per-package intermediate build outputs
-packages/*/build-module
-packages/*/build-style
 
 # Release output itself
-dist
-.distignore
+/dist
+/.distignore
 *.zip
-Makefile
+/Makefile

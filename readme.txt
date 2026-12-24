@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://spdx.org/licenses/GPL-2.0-or-later.html
 
-Expand WordPress 7.0+ native AI Client & Connectors with 13 preset AI providers and unlimited custom OpenAI-compatible endpoints.
+Expand WordPress 7.0+ native AI Client & Connectors with 13 preset AI providers and up to 10 custom OpenAI-compatible endpoints.
 
 == Description ==
 
@@ -80,4 +80,4 @@ No. Those three providers remain managed by WordPress Core and their official Wo
 = 1.0.0 =
 * Initial release on WordPress 7.0–7.2.
 * Added 13 preset AI providers (OpenRouter, DeepSeek, Groq, Mistral, xAI, Together, Alibaba Cloud, Moonshot, SiliconFlow, Xiaomi, Ollama, Replicate, Fal.ai).
-* Added unlimited custom OpenAI-compatible endpoint management with live connection testing and preferred model selection inside Settings → Connectors.
+* Added up to 10 custom OpenAI-compatible endpoint management with live connection testing and preferred model selection inside Settings → Connectors.

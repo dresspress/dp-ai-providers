@@ -76,14 +76,14 @@ abstract class BasePlaceholder extends BaseOpenAiProvider
     {
         $slug = (string) PlaceholderRegistry::get(static::class, 'slug', '');
         $name = (string) PlaceholderRegistry::get(static::class, 'name', $slug);
-        $baseUrl = (string) PlaceholderRegistry::get(static::class, 'base_url', '');
+        $apiKeyUrl = trim((string) PlaceholderRegistry::get(static::class, 'api_key_url', ''));
         $description = (string) PlaceholderRegistry::get(static::class, 'description', __('Custom OpenAI-compatible provider.', 'dp-ai-providers'));
 
         return new ProviderMetadata(
             'dp-custom-' . $slug,
             $name,
             ProviderTypeEnum::cloud(),
-            $baseUrl,
+            $apiKeyUrl !== '' ? $apiKeyUrl : null,
             RequestAuthenticationMethod::apiKey(),
             $description
         );

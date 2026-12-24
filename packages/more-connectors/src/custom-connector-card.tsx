@@ -210,6 +210,7 @@ export const CustomConnectorCard = ( {
 										onChange={ setDraftModels }
 										isExpanded={ isEditingModels }
 										onExpandedChange={ setIsEditingModels }
+										credentialKey={ `${ currentApiKey }:${ provider.base_url || '' }` }
 									/>
 
 								{ isEditingModels && (

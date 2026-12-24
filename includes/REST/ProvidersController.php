@@ -142,8 +142,9 @@ final class ProvidersController
         $response = wp_remote_get(
             trailingslashit($baseUrl) . 'models',
             [
-                'headers' => $headers,
-                'timeout' => 10,
+                'headers'     => $headers,
+                'timeout'     => 10,
+                'redirection' => 0,
             ]
         );
 
@@ -158,10 +159,23 @@ final class ProvidersController
 
         $code = wp_remote_retrieve_response_code($response);
         if ($code !== 200) {
+            $body = json_decode((string) wp_remote_retrieve_body($response), true);
+            $errMsg = is_array($body)
+                ? ($body['error']['message'] ?? $body['message'] ?? null)
+                : null;
+            if (is_string($errMsg) && $errMsg !== '') {
+                $clean = sanitize_text_field($errMsg);
+                if (strlen($clean) > 160) {
+                    $clean = substr($clean, 0, 157) . '...';
+                }
+                $message = sprintf('HTTP %d: %s', $code, $clean);
+            } else {
+                $message = sprintf('HTTP Error: %d', $code);
+            }
             return rest_ensure_response(
                 [
                     'success' => false,
-                    'message' => sprintf('HTTP Error: %d', $code),
+                    'message' => $message,
                 ]
             );
         }
@@ -175,10 +189,11 @@ final class ProvidersController
     public function updatePresetSettings(WP_REST_Request $request): WP_REST_Response
     {
         $slug = sanitize_key((string) $request->get_param('slug'));
+        $sanitized_slug = str_replace('-', '_', $slug);
         $params = $request->get_params();
 
         if (isset($params['preferred_model'])) {
-            update_option("dp_preset_{$slug}_preferred_model", sanitize_text_field((string) $params['preferred_model']));
+            update_option("dp_preset_{$sanitized_slug}_preferred_model", sanitize_text_field((string) $params['preferred_model']));
         }
 
         if (isset($params['preferred_models'])) {
@@ -197,7 +212,6 @@ final class ProvidersController
                 }
             }
             // Use underscores in option keys to be fully aligned with DynamicOpenAiModelMetadataDirectory
-            $sanitized_slug = str_replace('-', '_', $slug);
             update_option("dp_preset_{$sanitized_slug}_preferred_models", $sanitized_preferred);
         }
 

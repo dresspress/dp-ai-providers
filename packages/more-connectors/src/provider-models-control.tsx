@@ -1,4 +1,4 @@
-import { useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
 import { FormTokenField, Button, Spinner } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
@@ -17,6 +17,7 @@ interface ProviderModelsControlProps {
 	onChange: ( value: ModelsByCapability ) => void;
 	isExpanded: boolean;
 	onExpandedChange: ( isExpanded: boolean ) => void;
+	credentialKey?: string;
 }
 
 interface ModelEntry {
@@ -38,12 +39,20 @@ export const ProviderModelsControl = ( {
 	onChange,
 	isExpanded,
 	onExpandedChange,
+	credentialKey,
 }: ProviderModelsControlProps ) => {
 	const [ isLoading, setIsLoading ] = useState( false );
 	const [ textModels, setTextModels ] = useState< string[] >( [] );
 	const [ imageModels, setImageModels ] = useState< string[] >( [] );
 	const [ hasLoaded, setHasLoaded ] = useState( false );
 	const [ fetchFailed, setFetchFailed ] = useState( false );
+
+	useEffect( () => {
+		setHasLoaded( false );
+		setFetchFailed( false );
+		setTextModels( [] );
+		setImageModels( [] );
+	}, [ providerId, credentialKey ] );
 
 	// Resolve declared capabilities statically (for preset) or default to all capabilities (for custom)
 	const preset = PRESET_PROVIDERS.find( ( p ) => p.slug === providerId );

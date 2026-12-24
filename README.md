@@ -1,6 +1,6 @@
 # AI Providers: OpenRouter, DeepSeek & Custom Endpoints
 
-Expand WordPress 7.0+ native **AI Client** and **Settings → Connectors** with 13 preset AI providers and unlimited custom OpenAI-compatible endpoints.
+Expand WordPress 7.0+ native **AI Client** and **Settings → Connectors** with 13 preset AI providers and up to 10 custom OpenAI-compatible endpoints.
 
 - **Plugin Page:** [https://dresspress.app/plugins/ai-providers](https://dresspress.app/plugins/ai-providers)
 - **Requires:** WordPress 7.0+ (tested up to 7.2), PHP 8.0+
